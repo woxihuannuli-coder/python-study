@@ -1,0 +1,53 @@
+코테 공부하기 - 1일차
+# 1번 : flag에 따라 다른 값 반환하기
+
+#문제 설명 : 두 정수 a, b와 boolean 변수 flag가 매개변수로 주어질 때, flag가 true면 a + b를 false면 a - b를 return 하는 solution 함수를 작성해 주세요.
+
+def solution(a, b, flag):
+
+    if flag == True:
+        return a+b
+
+    else : 
+        return a-b
+
+# 2번 : 두 수의 연산값 비교하기
+
+#연산 ⊕는 두 정수에 대한 연산으로 두 정수를 붙여서 쓴 값을 반환합니다. 예를 들면 다음과 같습니다.
+#12 ⊕ 3 = 123
+#3 ⊕ 12 = 312
+#양의 정수 a와 b가 주어졌을 때, a ⊕ b와 2 * a * b 중 더 큰 값을 return하는 solution 함수를 완성해 주세요.
+
+# 단, a ⊕ b와 2 * a * b가 같으면 a ⊕ b를 return 합니다.
+
+
+#나의 1차 답 : 
+def solution(a, b):
+    d = 'a'+'b'
+    
+    if int(d) == 2*a*b:
+        print(d) 
+        
+    elif int(d) < 2*a*b:
+        print(2*a*b) 
+        
+    else:
+        print(d)
+
+틀린 이유: 
+# int(d)를 하면 "ab"를 숫자로 바꾸려다가 에러가 남
+# 의도는 숫자를 이어붙이는 거니까 str(a) + str(b)로 만들어야 함
+# 그리고 함수에서는 값을 출력(print)하는 게 아니라 반환(return)해야 함
+
+# 나의 2차 답:
+def solution(a, b):
+    d = int(str(a)+str(b))
+    
+    if d == 2*a*b:
+        return(d) 
+        
+    elif d < 2*a*b:
+        return(2*a*b) 
+        
+    else:
+        return(d)
